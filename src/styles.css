@@ -42,7 +42,7 @@ h1, h2 { margin: 0; font-size: clamp(55px, 7.2vw, 100px); letter-spacing: -.075e
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 30%;
   display: block;
   border-radius: 17px;
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
@@ -155,6 +155,37 @@ body::before { background-image: radial-gradient(#315274 .6px, transparent .6px)
 .contact-card { padding-top: 105px; }.contact-form { box-shadow: 8px 8px 0 color-mix(in srgb, var(--lime) 65%, transparent); }
 @media (max-width: 900px) { .topbar { width: calc(100% - 16px); top: 8px; }.hero { padding-top: 150px; }.hero::before, .hero::after { display: none; }.project-grid { grid-template-columns: 1fr; grid-template-rows: auto; }.project-card, .project-card:first-child { min-height: 420px; grid-row: auto; }.roadmap-card { padding: 52px 38px; } }
 @media (max-width: 560px) { .hero { padding-top: 125px; }.hero-proof { margin-top: 35px; }.project-card, .project-card:first-child { min-height: 415px; }.roadmap-card { padding: 42px 22px; }.internship-note { margin-top: 32px; } }
+
+/* Final responsive portfolio overrides. */
+.hero-profile { width: min(100%, 390px); margin: 0 auto; }
+.portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; }
+.portrait-img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
+.profile-meta { width: 100%; }
+@media (max-width: 900px) {
+  .hero { min-height: 0; height: auto; max-height: none; display: flex; flex-direction: column; align-items: stretch; gap: 48px; padding-top: 140px; padding-bottom: 90px; }
+  .hero-copy, .hero-profile { width: 100%; }
+  .hero-copy { text-align: left; }
+  .hero-actions { flex-wrap: wrap; }
+  .hero-profile { max-width: 420px; margin-inline: auto; }
+  .portrait { aspect-ratio: 4 / 5; height: auto; }
+  .profile-meta { margin-top: 14px; }
+}
+@media (max-width: 560px) {
+  .container { width: calc(100% - 32px); }
+  .hero { gap: 36px; padding-top: 112px; padding-bottom: 72px; }
+  .hero-copy h1 { font-size: clamp(43px, 13vw, 58px); line-height: .94; }
+  .hero-text { margin: 22px 0 26px; font-size: 13px; line-height: 1.7; }
+  .hero-actions { align-items: stretch; flex-direction: column; gap: 18px; }
+  .hero-actions .button { width: 100%; justify-content: space-between; }
+  .hero-actions .text-link { width: fit-content; }
+  .hero-proof { margin-top: 30px; }
+  .hero-profile { max-width: 100%; }
+  .portrait { aspect-ratio: 1 / 1.18; border-radius: 14px; box-shadow: 8px 8px 0 var(--cobalt); }
+  .portrait-img { border-radius: 11px; object-position: center 22%; }
+  .portrait-badge { left: 12px; right: 12px; bottom: 12px; padding: 11px 14px; }
+  .profile-meta { padding: 15px 0 0; font-size: 9px; }
+  .profile-meta strong { font-size: 9px; }
+}
 
 /* ==========================================================================
    "DAWN" — ABSTRACT CINEMATIC INTRO (NIGHT -> SUNRISE -> PORTFOLIO)
