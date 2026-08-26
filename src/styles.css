@@ -187,6 +187,11 @@ body::before { background-image: radial-gradient(#315274 .6px, transparent .6px)
   .profile-meta strong { font-size: 9px; }
 }
 
+/* Keep the featured PRISM card prominent without making it oversized. */
+.project-card:first-child { grid-row: auto; min-height: 445px; }
+@media (max-width: 900px) { .project-card:first-child { min-height: 420px; } }
+@media (max-width: 560px) { .project-card:first-child { min-height: 415px; } }
+
 /* ==========================================================================
    "DAWN" — ABSTRACT CINEMATIC INTRO (NIGHT -> SUNRISE -> PORTFOLIO)
    ========================================================================== */
