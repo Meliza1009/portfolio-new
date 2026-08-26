@@ -21,16 +21,14 @@ h1, h2 { margin: 0; font-size: clamp(55px, 7.2vw, 100px); letter-spacing: -.075e
 .hero-profile { 
   position: relative; 
   margin-top: 35px;
-  display: flex;
-  justify-content: center;
+  width: 100%;
 }
 
 .portrait { 
-  width: min(390px, 100%); 
-  aspect-ratio: 1 / 1;
-  height: auto; 
+  height: 490px; 
+  width: 100%;
   position: relative; 
-  border-radius: 50%; 
+  border-radius: 20px; 
   background: var(--surface); 
   overflow: hidden; 
   display: block;
@@ -44,30 +42,27 @@ h1, h2 { margin: 0; font-size: clamp(55px, 7.2vw, 100px); letter-spacing: -.075e
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
-  border-radius: 50%;
+  object-position: center 25%;
   display: block;
+  border-radius: 17px;
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
 }
 
 .portrait-badge {
   position: absolute;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 90%;
-  padding: 8px 20px;
-  background: rgba(12, 22, 38, 0.84);
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  padding: 12px 18px;
+  background: rgba(12, 22, 38, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1px;
+  gap: 3px;
   z-index: 5;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -78,7 +73,6 @@ h1, h2 { margin: 0; font-size: clamp(55px, 7.2vw, 100px); letter-spacing: -.075e
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.01em;
-  white-space: nowrap;
 }
 
 .portrait-badge small {
@@ -91,20 +85,20 @@ h1, h2 { margin: 0; font-size: clamp(55px, 7.2vw, 100px); letter-spacing: -.075e
 
 /* Portrait Hover Effects */
 .portrait:hover {
-  transform: translateY(-9px) scale(1.03) rotate(-1deg);
-  box-shadow: 16px 16px 0 var(--accent), 0 20px 45px rgba(20, 33, 61, 0.28);
+  transform: translateY(-9px) scale(1.02) rotate(-0.5deg);
+  box-shadow: 16px 16px 0 var(--accent), 0 20px 45px rgba(20, 33, 61, 0.25);
   border-color: var(--cobalt);
 }
 
 .portrait:hover .portrait-img {
-  transform: scale(1.08);
+  transform: scale(1.06);
   filter: brightness(1.05) contrast(1.02);
 }
 
 .portrait:hover .portrait-badge {
   background: rgba(20, 33, 61, 0.94);
   border-color: var(--accent);
-  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
 }
 .profile-meta { padding: 24px 3px 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font: 10px 'DM Mono'; color: var(--muted); }.profile-meta strong { color: var(--text); text-align: right; }.profile-meta span:last-child { grid-column: 1 / -1; text-align: right; }
 .hero-bottom { position: absolute; bottom: 30px; display: flex; align-items: center; gap: 14px; font: 9px 'DM Mono'; text-transform: uppercase; color: var(--muted); }.scroll-line { display: block; width: 85px; height: 2px; background: var(--accent); }
