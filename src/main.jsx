@@ -208,10 +208,11 @@ function App() {
             </div>
             <div className="hero-profile">
               <div className="portrait">
-                <div className="portrait-initials">ME</div>
-                <span className="portrait-note">
-                  Profile photo<br />coming soon
-                </span>
+                <img src="/images/profile.jpg" alt="Merin Elizabeth Edgar" className="portrait-img" />
+                <div className="portrait-badge">
+                  <span>Merin Elizabeth Edgar</span>
+                  <small>CSE Undergraduate</small>
+                </div>
               </div>
               <div className="profile-meta">
                 <span>Based in</span>
