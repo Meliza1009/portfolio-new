@@ -8,7 +8,7 @@ const links = {
   github: 'https://github.com/Meliza1009',
   linkedin: 'https://linkedin.com/in/merin-elizabeth-edgar',
   email: 'mailto:elizamerin10@gmail.com',
-  resume: '/resume.pdf',
+  resume: '/Merin_Elizabeth_Edgar_Resume.pdf',
 };
 
 const featuredProjects = [
