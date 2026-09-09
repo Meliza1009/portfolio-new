@@ -8,7 +8,6 @@ export function DawnIntro({ onComplete }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const touchStartY = useRef(0);
-  const touchOriginY = useRef(0);
   const hasCompletedRef = useRef(false);
   const animFrameId = useRef(null);
 
@@ -109,26 +108,18 @@ export function DawnIntro({ onComplete }) {
 
     const handleTouchStart = (e) => {
       touchStartY.current = e.touches[0].clientY;
-      touchOriginY.current = e.touches[0].clientY;
     };
 
     const handleTouchMove = (e) => {
       if (!touchStartY.current) return;
       const touchY = e.touches[0].clientY;
       const diff = touchStartY.current - touchY;
-      const totalSwipe = touchOriginY.current - touchY;
-
-      // On phones, the prelude should never hold the page hostage. A normal
-      // upward swipe takes the visitor straight to the portfolio.
-      if (totalSwipe > 48) {
-        e.preventDefault();
-        completeIntro();
-        return;
-      }
 
       if (Math.abs(diff) > 6) {
         e.preventDefault();
-        const delta = diff > 0 ? 0.05 : -0.05;
+        // Touch movement advances much further than a mouse-wheel step, so a
+        // normal phone swipe plays the animation without requiring repeats.
+        const delta = Math.sign(diff) * Math.min(Math.abs(diff) / 450, 0.14);
         targetProgressRef.current = Math.min(Math.max(targetProgressRef.current + delta, 0), 1);
         touchStartY.current = touchY;
       }
