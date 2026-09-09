@@ -8,10 +8,24 @@ export function DawnIntro({ onComplete }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const touchStartY = useRef(0);
+  const touchOriginY = useRef(0);
+  const hasCompletedRef = useRef(false);
   const animFrameId = useRef(null);
 
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
+
+  const completeIntro = () => {
+    if (hasCompletedRef.current) return;
+    hasCompletedRef.current = true;
+    targetProgressRef.current = 1;
+    currentProgressRef.current = 1;
+    setRenderProgress(1);
+    setIntroEnded(true);
+    setTimeout(() => {
+      if (onComplete) onComplete();
+    }, 250);
+  };
 
   // Floating ambient light specks canvas
   useEffect(() => {
@@ -95,12 +109,23 @@ export function DawnIntro({ onComplete }) {
 
     const handleTouchStart = (e) => {
       touchStartY.current = e.touches[0].clientY;
+      touchOriginY.current = e.touches[0].clientY;
     };
 
     const handleTouchMove = (e) => {
       if (!touchStartY.current) return;
       const touchY = e.touches[0].clientY;
       const diff = touchStartY.current - touchY;
+      const totalSwipe = touchOriginY.current - touchY;
+
+      // On phones, the prelude should never hold the page hostage. A normal
+      // upward swipe takes the visitor straight to the portfolio.
+      if (totalSwipe > 48) {
+        e.preventDefault();
+        completeIntro();
+        return;
+      }
+
       if (Math.abs(diff) > 6) {
         e.preventDefault();
         const delta = diff > 0 ? 0.05 : -0.05;
@@ -123,14 +148,10 @@ export function DawnIntro({ onComplete }) {
         el.removeEventListener('touchmove', handleTouchMove);
       }
     };
-  }, [introEnded]);
+  }, [introEnded, onComplete]);
 
   const skipIntro = () => {
-    targetProgressRef.current = 1;
-    currentProgressRef.current = 1;
-    setRenderProgress(1);
-    setIntroEnded(true);
-    if (onComplete) onComplete();
+    completeIntro();
   };
 
   const p = renderProgress;

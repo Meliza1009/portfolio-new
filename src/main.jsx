@@ -21,6 +21,7 @@ const featuredProjects = [
       'AI-assisted assessment platform for handwritten exams using multimodal AI and teacher-defined rubrics, with human-in-the-loop scoring, evidence, confidence levels, and learning-gap analysis.',
     tags: ['Multimodal AI', 'Teacher-defined rubrics', 'Human-in-the-loop'],
     accent: 'coral',
+    url: 'https://github.com/Meliza1009/prism',
   },
   {
     number: '02',
@@ -31,6 +32,7 @@ const featuredProjects = [
       'Food-expiry tracking solution with QR-based scanning for monitoring product expiry and reducing food waste.',
     tags: ['QR tracking', 'Dashboard', 'Food-waste reduction'],
     accent: 'lime',
+    url: 'https://github.com/Meliza1009/Hackfinity',
   },
   {
     number: '03',
@@ -41,6 +43,7 @@ const featuredProjects = [
       'Redesigned the AB Talks website as part of a two-member team, focusing on an improved, modern web experience.',
     tags: ['Web redesign', 'UX thinking', 'Team project'],
     accent: 'violet',
+    url: 'https://github.com/Meliza1009/AB-TALKS-HACKATHON',
   },
   {
     number: '04',
@@ -51,16 +54,17 @@ const featuredProjects = [
       'Full-stack analyzer that accepts a URL and evaluates SEO, metadata, accessibility, and performance across meta tags, headings, links, images, and Open Graph data.',
     tags: ['Full-stack', 'SEO & metadata', 'Accessibility'],
     accent: 'blue',
+    url: 'https://github.com/Meliza1009/page-pulse',
   },
 ];
 
 const moreProjects = [
-  ['TIAMO', 'AI relationship companion app with an AI chatbot and personalized interactions for long-distance couples.', 'Flutter · AI · Dart'],
-  ['ACCESSORA', 'Accessibility-focused adaptive gaming platform for users with dyslexia, dyspraxia, ADHD, and autism.', 'React · JavaScript · UX'],
-  ['Blood Bridge', 'Real-time blood donation platform connecting hospitals and voluntary donors with matching and urgent requests.', 'MERN · Real-time data'],
+  ['TIAMO', 'AI relationship companion app with an AI chatbot and personalized interactions for long-distance couples.', 'Flutter · AI · Dart', 'https://github.com/Meliza1009/teamo'],
+  ['ACCESSORA', 'Accessibility-focused adaptive gaming platform for users with dyslexia, dyspraxia, ADHD, and autism.', 'React · JavaScript · UX', 'https://github.com/Meliza1009/AccessAura'],
+  ['Blood Bridge', 'Real-time blood donation platform connecting hospitals and voluntary donors with matching and urgent requests.', 'MERN · Real-time data', 'https://github.com/Meliza1009/blood-mevin'],
   ['Equipment Sharing Platform', 'Rental management platform with role-based access, QR verification, geolocation, and UPI payments.', 'MERN · QR · APIs'],
-  ['Trash2Treasure', 'Python waste analytics solution covering classification, recycling trends, and profitability analysis.', 'Python · Data analytics'],
-  ['Zen Installer', 'Modular Python CLI/TUI for automating security-tool installation, updates, and management in WSL2.', 'Python · CLI · Linux/WSL2'],
+  ['Trash2Treasure', 'Python waste analytics solution covering classification, recycling trends, and profitability analysis.', 'Python · Data analytics', 'https://github.com/Meliza1009/cashtrash'],
+  ['Zen Installer', 'Modular Python CLI/TUI for automating security-tool installation, updates, and management in WSL2.', 'Python · CLI · Linux/WSL2', 'https://github.com/Meliza1009/zen-installer'],
   ['Rental Equipment Platform', 'Accessible rural-community rental platform designed for non-technical users.', 'MERN · Accessibility'],
 ];
 
@@ -263,7 +267,13 @@ function App() {
             </div>
             <div className="project-grid">
               {featuredProjects.map((project) => (
-                <article className={`project-card ${project.accent}`} key={project.name}>
+                <a
+                  className={`project-card ${project.accent}`}
+                  href={project.url || undefined}
+                  key={project.name}
+                  target={project.url ? '_blank' : undefined}
+                  rel={project.url ? 'noreferrer' : undefined}
+                >
                   <div className="project-top">
                     <span>{project.number}</span>
                     <ArrowUpRight size={20} />
@@ -279,7 +289,7 @@ function App() {
                       ))}
                     </div>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
             <div className="more-projects">
@@ -288,8 +298,14 @@ function App() {
                 <span>Explorations, experiments, and side quests</span>
               </div>
               <div className="more-list">
-                {moreProjects.map(([name, desc, tech]) => (
-                  <a href={links.github} className="more-item" key={name}>
+                {moreProjects.map(([name, desc, tech, url]) => (
+                  <a
+                    href={url || undefined}
+                    className="more-item"
+                    key={name}
+                    target={url ? '_blank' : undefined}
+                    rel={url ? 'noreferrer' : undefined}
+                  >
                     <div>
                       <h3>{name}</h3>
                       <p>{desc}</p>
