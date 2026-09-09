@@ -31,6 +31,7 @@ export function DawnIntro({ onComplete }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -41,7 +42,7 @@ export function DawnIntro({ onComplete }) {
     };
     window.addEventListener('resize', handleResize);
 
-    const particles = Array.from({ length: 45 }, () => ({
+    const particles = Array.from({ length: isTouchDevice ? 24 : 45 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       radius: Math.random() * 2.2 + 0.6,
@@ -74,7 +75,8 @@ export function DawnIntro({ onComplete }) {
       });
 
       // Video-smooth LERP physics engine
-      currentProgressRef.current += (targetProgressRef.current - currentProgressRef.current) * 0.065;
+      const easing = isTouchDevice ? 0.14 : 0.065;
+      currentProgressRef.current += (targetProgressRef.current - currentProgressRef.current) * easing;
       const current = currentProgressRef.current;
       setRenderProgress(current);
 
@@ -119,7 +121,7 @@ export function DawnIntro({ onComplete }) {
         e.preventDefault();
         // Touch movement advances much further than a mouse-wheel step, so a
         // normal phone swipe plays the animation without requiring repeats.
-        const delta = Math.sign(diff) * Math.min(Math.abs(diff) / 450, 0.14);
+        const delta = Math.sign(diff) * Math.min(Math.abs(diff) / 260, 0.2);
         targetProgressRef.current = Math.min(Math.max(targetProgressRef.current + delta, 0), 1);
         touchStartY.current = touchY;
       }
